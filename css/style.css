@@ -7651,3 +7651,26 @@ body .tuition-tab-panel { width: 100%; }
   .fee-steps { grid-template-columns: repeat(3, minmax(0,1fr)); gap: .9rem; }
   .fee-step-due { font-size: .85rem; }
 }
+
+/* ---------- Recognitions (desktop): exactly 5 cards per screen + dot pagination ---------- */
+@media (min-width: 992px) {
+  body .recognition-container { max-width: 1400px !important; padding-left: 24px !important; padding-right: 24px !important; }
+  body .recognition-grid--many {
+    gap: 16px !important; padding-left: 16px !important; padding-right: 16px !important;
+    overflow-x: hidden !important; scroll-snap-type: none !important; scroll-behavior: smooth;
+  }
+  body .recognition-grid--many .rec-card,
+  body .recognition-grid--many .rec-card-small,
+  body .recognition-grid--many .rec-card-main {
+    flex: 0 0 calc((100% - 64px) / 5) !important;
+    width: calc((100% - 64px) / 5) !important;
+    min-width: 0 !important; height: auto !important; aspect-ratio: 220 / 270;
+  }
+  body .recognition-dots { display: flex !important; justify-content: center; align-items: center; gap: 10px; width: fit-content; margin: 10px auto 0 !important; padding: 8px 16px !important; border-radius: 999px; background: rgba(26,35,126,.72); }
+  body .recognition-dots .recognition-dot {
+    display: block !important; width: 12px; height: 12px; border-radius: 50%; border: 0; padding: 0;
+    background: rgba(255,255,255,.55);
+    transition: width .25s ease, background .25s ease;
+  }
+  body .recognition-dots .recognition-dot.active { width: 32px; border-radius: 999px; background: #ffffff; }
+}

@@ -142,74 +142,99 @@
     if (!grid || !dotsContainer) return;
 
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.rec-card'));
+    var PER_PAGE = 5; // desktop: 5 cards per screen
+    var desktopMq = window.matchMedia('(min-width: 992px)');
     var scrollTimer = null;
+    var current = 0;
+    var counterEl = null;
+    var lastMode = null;
 
-    function updateDots(index) {
+    function isDesktop() { return desktopMq.matches; }
+    function stepSize() { return isDesktop() ? PER_PAGE : 1; }
+    function pageCount() { return Math.ceil(cards.length / stepSize()); }
+
+    function leftOf(card) {
+      var pad = parseFloat(window.getComputedStyle(grid).paddingLeft) || 0;
+      return grid.scrollLeft + card.getBoundingClientRect().left - grid.getBoundingClientRect().left - pad;
+    }
+
+    function setActive(i) {
+      current = i;
       var dots = dotsContainer.querySelectorAll('.recognition-dot');
-      Array.prototype.forEach.call(dots, function (dot, i) {
-        var active = i === index;
-        dot.classList.toggle('active', active);
-        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+      Array.prototype.forEach.call(dots, function (dot, n) {
+        var on = n === i;
+        dot.classList.toggle('active', on);
+        dot.setAttribute('aria-selected', on ? 'true' : 'false');
       });
+      if (counterEl) counterEl.textContent = (i + 1) + ' / ' + cards.length;
     }
 
-    function scrollToCard(index) {
-      var card = cards[index];
+    function goTo(i) {
+      i = Math.max(0, Math.min(i, pageCount() - 1));
+      var card = cards[i * stepSize()];
       if (!card) return;
-      grid.scrollTo({ left: card.offsetLeft - grid.offsetLeft, behavior: 'smooth' });
-      updateDots(index); setCurrent(index);
+      grid.scrollTo({ left: leftOf(card), behavior: 'smooth' });
+      setActive(i);
     }
 
-    function getNearestIndex() {
-      var left = grid.scrollLeft;
-      var nearest = 0;
-      var minDist = Infinity;
-      cards.forEach(function (card, i) {
-        var dist = Math.abs(card.offsetLeft - left);
-        if (dist < minDist) {
-          minDist = dist;
-          nearest = i;
-        }
-      });
-      return nearest;
+    function nearestIndex() {
+      var step = stepSize();
+      if (grid.scrollLeft >= grid.scrollWidth - grid.clientWidth - 2) return pageCount() - 1; // clamped final page
+      var best = 0;
+      var min = Infinity;
+      for (var i = 0; i < pageCount(); i++) {
+        var d = Math.abs(leftOf(cards[i * step]) - grid.scrollLeft);
+        if (d < min) { min = d; best = i; }
+      }
+      return best;
     }
 
-    dotsContainer.innerHTML = '';
-    cards.forEach(function (_, i) {
+    function makeDot(n) {
       var dot = document.createElement('button');
       dot.type = 'button';
-      dot.className = 'recognition-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Go to recognition ' + (i + 1));
-      dot.addEventListener('click', function () { scrollToCard(i); });
-      dotsContainer.appendChild(dot);
-    });
+      dot.className = 'recognition-dot';
+      dot.setAttribute('aria-label', 'Go to slide ' + (n + 1));
+      dot.addEventListener('click', function () { goTo(n); });
+      return dot;
+    }
 
-    // Mobile controls: prev / counter / next (dots are hidden below 768px)
-    var prevB = document.createElement('button');
-    var nextB = document.createElement('button');
-    var counter = document.createElement('span');
-    prevB.type = nextB.type = 'button';
-    prevB.className = nextB.className = 'rec-nav-btn';
-    prevB.innerHTML = '&#10094;'; nextB.innerHTML = '&#10095;';
-    prevB.setAttribute('aria-label', 'Previous recognition');
-    nextB.setAttribute('aria-label', 'Next recognition');
-    counter.className = 'rec-counter';
-    dotsContainer.insertBefore(prevB, dotsContainer.firstChild);
-    dotsContainer.appendChild(counter);
-    dotsContainer.appendChild(nextB);
-    var current = 0;
-    function setCurrent(i) { current = i; counter.textContent = (i + 1) + ' / ' + cards.length; }
-    setCurrent(0);
-    prevB.addEventListener('click', function () { scrollToCard(Math.max(0, current - 1)); });
-    nextB.addEventListener('click', function () { scrollToCard(Math.min(cards.length - 1, current + 1)); });
+    function build() {
+      if (lastMode === isDesktop()) return; // only rebuild when crossing the breakpoint
+      lastMode = isDesktop();
+      while (dotsContainer.firstChild) dotsContainer.removeChild(dotsContainer.firstChild);
+      counterEl = null;
+      var i;
+      if (isDesktop()) {
+        for (i = 0; i < pageCount(); i++) dotsContainer.appendChild(makeDot(i));
+      } else {
+        // mobile / tablet: previous, "1 / 22" counter, next
+        var prev = document.createElement('button');
+        var next = document.createElement('button');
+        counterEl = document.createElement('span');
+        prev.type = next.type = 'button';
+        prev.className = next.className = 'rec-nav-btn';
+        prev.innerHTML = '&#10094;';
+        next.innerHTML = '&#10095;';
+        prev.setAttribute('aria-label', 'Previous recognition');
+        next.setAttribute('aria-label', 'Next recognition');
+        counterEl.className = 'rec-counter';
+        prev.addEventListener('click', function () { goTo(current - 1); });
+        next.addEventListener('click', function () { goTo(current + 1); });
+        dotsContainer.appendChild(prev);
+        dotsContainer.appendChild(counterEl);
+        dotsContainer.appendChild(next);
+      }
+      grid.scrollLeft = 0;
+      setActive(0);
+    }
 
     grid.addEventListener('scroll', function () {
       clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(function () {
-        var n = getNearestIndex();
-        updateDots(n); setCurrent(n);
-      }, 60);
+      scrollTimer = setTimeout(function () { setActive(nearestIndex()); }, 60);
     }, { passive: true });
+    if (desktopMq.addEventListener) desktopMq.addEventListener('change', build);
+    else if (desktopMq.addListener) desktopMq.addListener(build);
+    build();
   }
 
   function initTuitionTabs() {
