@@ -7265,3 +7265,99 @@ iframe {
   mask-image: none !important;
   -webkit-mask-image: none !important;
 }
+
+/* ---------- Enquiry popup form (NPF) ----------
+   !important is needed: the widget injects ID-based styles at runtime. */
+body .npfPopup {
+  z-index: 100000 !important;
+  overflow-y: auto;
+  height: 100vh !important;
+  height: 100dvh !important;
+  width: 100% !important;
+  left: 0;
+  padding: 24px 12px;
+  overscroll-behavior: contain;
+}
+body .npfPopup > [id^="popup-in-"] {
+  width: 100% !important;
+  max-width: 500px !important;
+  margin: 0 auto !important;
+  padding: 20px !important;
+  background: #fff !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 60px rgba(10, 16, 60, 0.35);
+}
+body .npfPopup .npfTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px !important;
+  color: #1a237e !important;
+}
+body .npfPopup .npfTitle img {
+  float: none !important;
+  top: 0 !important;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+}
+body:has(.npfPopup[style*="block"]) { overflow: hidden; }
+
+/* ---------- Mio AI chatbot ----------
+   The widget adds its own styles after page load, hence the body prefix
+   and !important. */
+body .mio_iframe_id { overflow: hidden; }
+body .mio_iframe_id:not(.npf_chatbot_outer) {
+  visibility: hidden;
+  pointer-events: none;
+}
+body .mio_iframe_id.npf_chatbot_outer {
+  height: calc(100vh - 130px) !important;
+  height: min(640px, calc(100dvh - 130px)) !important;
+}
+body .npf_chatbot_button {
+  right: 24px !important;
+  bottom: 24px !important;
+  width: 56px !important;
+  height: 56px !important;
+  box-shadow: 0 8px 22px rgba(26, 35, 126, 0.35);
+}
+body .mio_iframe_id {
+  right: 24px !important;
+  bottom: 92px !important;
+}
+body .npf_default_message { bottom: 66px !important; }
+
+@media (max-width: 575.98px) {
+  body .mio_iframe_id {
+    left: 10px;
+    right: 10px !important;
+    bottom: 78px !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+  body .mio_iframe_id.npf_chatbot_outer {
+    height: calc(100vh - 90px) !important;
+    height: calc(100dvh - 90px) !important;
+    border-radius: 16px;
+  }
+  body .npf_chatbot_button {
+    right: 14px !important;
+    bottom: 14px !important;
+    width: 52px !important;
+    height: 52px !important;
+  }
+  /* greeting bubble would cover page content on a phone */
+  body .npf_default_message { display: none !important; }
+  body .site-footer { padding-bottom: 80px !important; }
+}
+
+/* Keep the chat frame filling its panel (overrides the global iframe { height: auto; }) */
+body .mio_iframe_id iframe {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
