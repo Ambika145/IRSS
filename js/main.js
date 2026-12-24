@@ -15,7 +15,7 @@
     var currentIndex = 0;
 
     function isMobileFeatures() {
-      return window.matchMedia('(max-width: 767px)').matches;
+      return window.matchMedia('(max-width: 991px)').matches;
     }
 
     function getItems() {
@@ -156,8 +156,8 @@
     function scrollToCard(index) {
       var card = cards[index];
       if (!card) return;
-      grid.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
-      updateDots(index);
+      grid.scrollTo({ left: card.offsetLeft - grid.offsetLeft, behavior: 'smooth' });
+      updateDots(index); setCurrent(index);
     }
 
     function getNearestIndex() {
@@ -184,9 +184,31 @@
       dotsContainer.appendChild(dot);
     });
 
+    // Mobile controls: prev / counter / next (dots are hidden below 768px)
+    var prevB = document.createElement('button');
+    var nextB = document.createElement('button');
+    var counter = document.createElement('span');
+    prevB.type = nextB.type = 'button';
+    prevB.className = nextB.className = 'rec-nav-btn';
+    prevB.innerHTML = '&#10094;'; nextB.innerHTML = '&#10095;';
+    prevB.setAttribute('aria-label', 'Previous recognition');
+    nextB.setAttribute('aria-label', 'Next recognition');
+    counter.className = 'rec-counter';
+    dotsContainer.insertBefore(prevB, dotsContainer.firstChild);
+    dotsContainer.appendChild(counter);
+    dotsContainer.appendChild(nextB);
+    var current = 0;
+    function setCurrent(i) { current = i; counter.textContent = (i + 1) + ' / ' + cards.length; }
+    setCurrent(0);
+    prevB.addEventListener('click', function () { scrollToCard(Math.max(0, current - 1)); });
+    nextB.addEventListener('click', function () { scrollToCard(Math.min(cards.length - 1, current + 1)); });
+
     grid.addEventListener('scroll', function () {
       clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(function () { updateDots(getNearestIndex()); }, 60);
+      scrollTimer = setTimeout(function () {
+        var n = getNearestIndex();
+        updateDots(n); setCurrent(n);
+      }, 60);
     }, { passive: true });
   }
 

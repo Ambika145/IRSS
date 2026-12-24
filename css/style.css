@@ -7361,3 +7361,293 @@ body .mio_iframe_id iframe {
   min-height: 0 !important;
   max-height: none !important;
 }
+
+
+/* ==========================================================================
+   UI/UX REFINEMENT PASS (mobile-first overrides) — keep at the END of file
+   ========================================================================== */
+
+/* ---------- Shared: section headings ---------- */
+.tuition-section-title {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  line-height: 1.2;
+  margin: 0 0 1.5rem;
+}
+.tuition-section-title span {
+  background: linear-gradient(90deg, #ffffff 0%, #b2ebf2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- Desktop: recognition hover (grow without clipping / overlap) ---------- */
+@media (min-width: 992px) {
+  body .recognition-grid--many {
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+    align-items: center !important;
+  }
+  body .recognition-grid--many .rec-card {
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease !important;
+    will-change: transform;
+  }
+  body .recognition-grid--many .rec-card:hover {
+    transform: scale(1.07);
+    z-index: 6 !important;
+    box-shadow: 0 18px 36px rgba(26, 35, 126, 0.35) !important;
+  }
+  /* every card identical in size; only the hovered one is highlighted */
+  body .recognition-grid--many .rec-card,
+  body .recognition-grid--many .rec-card-small,
+  body .recognition-grid--many .rec-card-main {
+    width: 220px !important; min-width: 220px !important; height: 270px !important;
+    flex: 0 0 auto !important; padding: 10px 8px !important;
+  }
+  body .recognition-grid--many .rec-card:hover { transform: scale(1.08); }
+}
+
+/* ---------- Tablet & mobile ---------- */
+@media (max-width: 991px) {
+  /* Hero: text up, image locked to the enquiry card */
+  html body .hero-section .hero-container { padding-top: .5rem !important; }
+  html body .hero-section .hero-header { padding: .35rem 0 .25rem !important; }
+  html body .hero-section .hero-main { gap: 0 !important; padding-bottom: 0 !important; margin-bottom: 0 !important; }
+  html body .hero-section .hero-left { padding-top: 0 !important; padding-bottom: 0 !important; margin: 0 !important; }
+  html body .hero-section .hero-center {
+    margin: .5rem 0 0 !important; padding: 0 !important; line-height: 0 !important;
+    min-height: 0 !important; height: auto !important; transform: none !important;
+    position: relative; z-index: 1;
+  }
+  html body .hero-section .hero-student-stack { margin: 0 !important; padding: 0 !important; height: auto !important; min-height: 0 !important; }
+  html body .hero-section .hero-student-img {
+    display: block; margin: 0 auto !important; transform: none !important;
+    width: auto !important; max-width: 100% !important; height: auto !important;
+    max-height: clamp(260px, 80vw, 400px) !important; object-fit: contain;
+  }
+  html body .hero-section .hero-right {
+    margin-top: -2.25rem !important; margin-bottom: 1.25rem !important;
+    position: relative; z-index: 3 !important;
+  }
+}
+
+@media (max-width: 991px) {
+  /* ---- consistent vertical rhythm ---- */
+  body .features-section, body .programme-overview-section, body .skills-section,
+  body .know-more-section, body .faculty-section, body .faq-section {
+    padding-top: 2.25rem !important; padding-bottom: 2.25rem !important;
+    min-height: 0 !important;
+  }
+  body .recognition-section { padding: 2.25rem 0 2.5rem !important; min-height: 0 !important; }
+  body .enquire-section { padding-top: 2.25rem !important; padding-bottom: 2.5rem !important; }
+
+  /* ---- standard heading ---- */
+  body .features-title, body .programme-overview-heading, body .skills-section-title,
+  body .faculty-title, body .faq-title, body .enquire-heading, body .know-more-title,
+  body .museology-heading {
+    font-size: clamp(1.45rem, 6.4vw, 1.75rem) !important;
+    line-height: 1.25 !important;
+    margin-bottom: 1.1rem !important;
+    text-align: center !important;
+    text-wrap: balance;
+  }
+  body .museology-heading { font-size: clamp(1.2rem, 5.2vw, 1.5rem) !important; }
+  body .recognition-title {
+    font-size: clamp(1rem, 4.6vw, 1.6rem) !important;
+    white-space: nowrap !important;
+    letter-spacing: -.01em !important;
+    margin-bottom: 1.1rem !important;
+  }
+  .tuition-section-title {
+    font-size: clamp(1rem, 4.9vw, 1.6rem);
+    white-space: nowrap; margin-bottom: 1rem;
+  }
+
+  /* ---- Features: one full card per view ---- */
+  body .features-slider-viewport { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 0 !important; scroll-snap-type: x mandatory !important; }
+  body .features-slide { display: contents !important; }
+  body .features-slider-viewport .feature-card { flex: 0 0 100% !important; width: 100% !important; min-width: 100% !important; scroll-snap-align: start; scroll-snap-stop: always; }
+  body .features-slider-wrap { padding: 0 16px !important; }
+  body .features-section .feature-card { height: clamp(24rem, 60vw, 30rem) !important; border-radius: 24px !important; }
+  body .features-section .card-img { height: 100% !important; object-fit: cover; }
+  body .features-arrow {
+    top: 6.5rem !important; transform: none !important;
+    width: 36px !important; height: 36px !important;
+    background: rgba(255,255,255,.88) !important; color: #1a237e !important;
+    border: 0 !important; box-shadow: 0 2px 8px rgba(0,0,0,.25) !important; z-index: 5 !important;
+  }
+  body .features-arrow.prev { left: 26px !important; right: auto !important; }
+  body .features-arrow.next { right: 26px !important; left: auto !important; }
+  body .features-arrow:disabled { opacity: .4 !important; }
+
+  /* ---- Course outcomes: all four cards stacked, nothing peeking ---- */
+  body .skills-carousel-viewport { overflow: visible !important; }
+  body .skills-carousel-track {
+    display: flex !important; flex-direction: column !important; gap: 1.25rem !important;
+    transform: none !important; width: 100% !important;
+  }
+  body .skills-slide, body .skills-slide--three {
+    display: contents !important;
+  }
+  body .skills-dots { display: none !important; }
+  body .skills-section-subtitle { margin: .25rem auto 1.25rem !important; }
+
+  /* ---- Overview: heading → image → text → CTA ---- */
+  body .programme-overview-inner { display: flex !important; flex-direction: column !important; }
+  body .programme-overview-content, body .programme-overview-media { display: contents !important; }
+  body .programme-overview-heading { order: 1; }
+  body .programme-overview-campus { order: 2; margin: 0 0 1rem !important; }
+  body .programme-overview-copy { order: 3; }
+  body .programme-overview-side { order: 4; display: block !important; margin-top: .5rem; }
+  body .programme-overview-finance { display: none !important; }
+  body .programme-overview-campus img { max-height: 260px; width: 100%; object-fit: cover; object-position: center; border-radius: 1.25rem; }
+  body .programme-learn-more-btn { min-height: 52px; }
+
+  /* ---- Know more: heading → image → text → CTA ---- */
+  body .know-more-inner { display: flex !important; flex-direction: column !important; }
+  body .know-more-content { display: contents !important; }
+  body .know-more-title { order: 1; }
+  body .know-more-media { order: 2; margin-bottom: 1rem !important; }
+  body .know-more-lead { order: 3; } body .know-more-text { order: 4; } body .know-more-cta { order: 5; min-height: 52px; }
+  body .know-more-lead, body .know-more-text { margin-bottom: .75rem !important; }
+  body .know-more-img { max-height: 230px; width: 100%; object-fit: cover; }
+
+  /* ---- Eligibility & fees ---- */
+
+  /* ---- Comparison cards ---- */
+  body .museology-compare-wrapper { padding: 2.25rem 16px 2.5rem !important; }
+  body .museology-table tr { margin-bottom: .9rem !important; border-radius: 1rem !important; box-shadow: 0 6px 18px rgba(26,35,126,.08); background: #fff !important; }
+  body .museology-table td { padding: .7rem 1rem !important; font-size: .9rem !important; width: 100% !important; }
+  body .museology-table td:first-child {
+    background: linear-gradient(90deg,#1a237e 0%,#4527a0 60%,#00acc1 100%);
+    color: #fff !important; font-size: 1rem !important; padding: .75rem 1rem !important;
+  }
+  body .museology-table td:first-child::before { display: none !important; }
+  body .museology-table td:not(:first-child)::before { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .15rem; }
+  body .museology-table td:nth-child(2) { background: #f6f1fb; }
+  body .museology-table td:last-child { border-bottom: 0 !important; }
+
+  /* ---- Recognition: exactly one card per view, swipe + counter ---- */
+  body .recognition-container { padding-left: 16px !important; padding-right: 16px !important; }
+  body .recognition-grid--many { gap: 0 !important; padding: 4px 0 10px !important; scrollbar-width: none; }
+  body .recognition-grid--many::-webkit-scrollbar { display: none; }
+  body .recognition-grid--many .rec-card,
+  body .recognition-grid--many .rec-card-small,
+  body .recognition-grid--many .rec-card-main {
+    flex: 0 0 100% !important; width: 100% !important; max-width: 100% !important;
+    height: auto !important; aspect-ratio: 3 / 3.4; padding: 12px !important;
+    scroll-snap-align: center !important; scroll-snap-stop: always;
+  }
+  body .recognition-grid--many .rec-card img { width: 100% !important; height: 100% !important; max-height: none !important; object-fit: contain !important; }
+  body .recognition-dots { display: flex !important; align-items: center; justify-content: center; gap: 1rem; margin-top: .75rem !important; }
+  body .recognition-dots .recognition-dot { display: none !important; }
+  body .rec-nav-btn {
+    width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; color: #1a237e;
+    font-size: 1rem; box-shadow: 0 3px 10px rgba(26,35,126,.25); line-height: 1; cursor: pointer;
+  }
+  body .rec-counter { font-weight: 700; color: #fff; background: rgba(26,35,126,.85); padding: .3rem .9rem; border-radius: 999px; font-size: .85rem; }
+
+  /* ---- FAQ ---- */
+  body .faq-section .accordion-button { padding-right: 3rem !important; min-height: 52px; text-align: left; }
+  body .faq-section .accordion-button::after { right: 1rem !important; }
+
+  /* ---- Enquire ---- */
+  body .enquire-info-panel { padding: 1.5rem 1.25rem !important; }
+}
+
+@media (min-width: 992px) { .rec-nav-btn, .rec-counter { display: none; } }
+
+/* Tablet: keep the single-column mobile patterns at a readable width */
+@media (min-width: 768px) and (max-width: 991px) {
+  body .features-slider-wrap, body .programme-overview-inner, body .know-more-inner,
+  body .skills-carousel-wrap, body .museology-table, body .tuition-content { max-width: 640px; margin-left: auto; margin-right: auto; }
+  body .recognition-grid--many, body .recognition-dots { max-width: 460px; margin-left: auto !important; margin-right: auto !important; }
+}
+@media (max-width: 400px) {
+  html body .hero-section .header-logos { flex-wrap: nowrap !important; gap: .5rem !important; justify-content: center !important; }
+  html body .hero-section .header-logo-jgu, html body .hero-section .header-logo-jsbf { height: 2.6rem !important; max-height: 2.6rem !important; max-width: 46vw; object-fit: contain; }
+}
+
+@media (max-width: 360px) {
+  html body .hero-section .hero-title { font-size: 1.6rem !important; }
+  html body .hero-section .hero-student-img { max-height: 250px !important; }
+}
+
+/* ==========================================================================
+   Eligibility & Fee Structure — card based layout
+   ========================================================================== */
+body .tuition-content { padding-bottom: 2.5rem; max-width: 1100px; margin-left: auto; margin-right: auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+body .tuition-tab-panel { width: 100%; }
+
+/* ---- Fees ---- */
+.fee-summary {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .5rem 1.25rem;
+  width: fit-content; max-width: 100%; margin: 2rem auto 2.4rem; padding: .9rem 2rem;
+  border-radius: 999px; background: linear-gradient(90deg, rgba(255,255,255,.16), rgba(255,255,255,.08));
+  border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  color: #fff; font-family: "Montserrat", sans-serif;
+}
+.fee-summary-label { font-weight: 600; font-size: 1.05rem; letter-spacing: .02em; opacity: .92; }
+.fee-summary-amount { font-weight: 800; font-size: clamp(1.5rem, 2.6vw, 2.1rem); color: #ffe27a; line-height: 1.1; }
+
+.fee-steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem;
+}
+.fee-step {
+  position: relative; text-align: center; color: #fff; font-family: "Montserrat", sans-serif;
+  padding: 2.4rem 1.25rem 1.6rem; border-radius: 1.25rem;
+  background: rgba(20, 12, 70, .55); border: 1px solid rgba(255,255,255,.28);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px rgba(8, 5, 40, .35);
+  transition: transform .3s ease, border-color .3s ease;
+}
+.fee-step:hover { transform: translateY(-4px); border-color: rgba(255,226,122,.7); }
+.fee-step-num {
+  position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(135deg, #00acc1, #7b1fa2); color: #fff; font-weight: 800;
+  border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.3);
+}
+.fee-step-title { font-size: 1rem; font-weight: 700; margin: 0 0 .6rem; color: #d9d4ff; text-transform: uppercase; letter-spacing: .06em; }
+.fee-step-amount { font-size: clamp(1.5rem, 2.3vw, 2rem); font-weight: 800; color: #ffe27a; margin: 0 0 .6rem; line-height: 1.15; }
+.fee-step-due { font-size: .95rem; margin: 0; padding-top: .8rem; border-top: 1px dashed rgba(255,255,255,.35); opacity: .95; }
+
+/* ---- Eligibility ---- */
+.elig-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+.elig-card {
+  color: #fff; font-family: "Montserrat", sans-serif; padding: 1.6rem 1.5rem; border-radius: 1.25rem;
+  background: rgba(20, 12, 70, .6); border: 1px solid rgba(255,255,255,.28);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px rgba(8, 5, 40, .35);
+}
+.elig-card--wide { grid-column: 1 / -1; }
+.elig-icon {
+  display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; margin-bottom: .9rem;
+  background: linear-gradient(135deg, #00acc1, #7b1fa2); color: #fff; box-shadow: 0 6px 14px rgba(0,0,0,.3);
+}
+.elig-title { font-size: 1.25rem; font-weight: 800; color: #ffe27a; margin: 0 0 .5rem; }
+.elig-text { font-size: 1rem; line-height: 1.6; margin: 0; color: #fff; }
+.elig-quote {
+  margin: 1rem 0 0; padding: 1rem 1.25rem; border-left: 4px solid #ffe27a; border-radius: .75rem;
+  background: rgba(255,255,255,.1); font-weight: 600; font-size: 1rem; line-height: 1.6; font-style: italic;
+}
+
+@media (max-width: 767px) {
+  body .tuition-content { padding-left: 16px; padding-right: 16px; }
+  .fee-summary { width: 100%; border-radius: 1rem; margin: 1.25rem 0 1.75rem; padding: .85rem 1rem; flex-direction: column; gap: .15rem; text-align: center; }
+  .fee-steps { grid-template-columns: 1fr; gap: 1.6rem; }
+  .fee-step { padding: 2rem 1.1rem 1.3rem; }
+  .elig-grid { grid-template-columns: 1fr; gap: 1rem; margin-top: 1.25rem; }
+  .elig-card { padding: 1.25rem 1.1rem; }
+  .elig-icon { width: 46px; height: 46px; margin-bottom: .7rem; }
+  .elig-title { font-size: 1.1rem; }
+  .elig-text, .elig-quote { font-size: .95rem; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .fee-steps { grid-template-columns: repeat(3, minmax(0,1fr)); gap: .9rem; }
+  .fee-step-due { font-size: .85rem; }
+}
